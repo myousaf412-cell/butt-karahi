@@ -171,9 +171,15 @@
       ]
     },
     {
-      id: 'desserts', name: 'Desserts',
-      blurb: 'The sweet finish, mostly made in-house each afternoon.',
+      id: 'ice-cream', name: 'Ice Cream & Desserts',
+      blurb: 'Kulfa, falooda and a cool finish after the fire.',
       items: [
+        { n: 'Shahi Khoya Kulfa', p: 450, u: '', d: 'Slow-cooked khoya kulfa with cardamom, pistachio and saffron. One kulfa, individual serving.', tag: 'chef' },
+        { n: 'Lahori Rabri Falooda', p: 590, u: '', d: 'Chilled rabri, vermicelli, basil seeds and rose syrup layered over kulfa. One tall glass.', tag: 'chef' },
+        { n: 'Roasted Pista & Badam', p: 480, u: '', d: 'Roasted pistachio and almond ice cream. Two scoops, individual serving.', tag: 'veg' },
+        { n: 'Multani Chaunsa Mango Malai', p: 520, u: '', d: 'Seasonal Chaunsa mango folded through rich malai ice cream. Two scoops, individual serving.', tag: 'veg' },
+        { n: 'Molten Brownie & Caramel Sundae', p: 790, u: '', d: 'Warm chocolate brownie, vanilla ice cream and salted caramel. One sundae, individual serving.', tag: 'chef' },
+        { n: 'Parlor Family Sundae Platter', p: 2250, u: '', d: 'Shareable selection of scoops, fruit, brownie bites, sauces and toppings. Serves 4–6.', tag: 'chef' },
         { n: 'Kulf Falooda', p: 690, u: '', d: 'Traditional kulfi, rose syrup, vermicelli and basil seeds.', tag: 'chef' },
         { n: 'Shahi Kheer', p: 420, u: '', tag: 'veg' },
         { n: 'Gulab Jamun (3 pc)', p: 450, u: '', tag: 'veg' },
@@ -493,7 +499,8 @@
 
     $('#doneSummary').textContent =
       $('#rName').value.trim() + ', ' + guests + (guests === '12+' ? '' : guests === '1' ? ' guest' : ' guests') +
-      ' at Butt Karahi ' + loc.name + ' on ' + dayText + ' at ' + timeText + '.';
+      ' at Butt Karahi ' + loc.name + ' on ' + dayText + ' at ' + timeText + '.' +
+      ($('#rParlor').checked ? ' Post-dinner seating requested at the Ice Cream & Kulfa Parlor.' : '');
 
     const call = $('#doneCall');
     call.href = 'tel:' + loc.tel;
@@ -538,7 +545,7 @@
   $$('.site-nav a').forEach(a => a.addEventListener('click', closeNav));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
 
-  const sections = ['menu', 'locations', 'reservations', 'contact']
+  const sections = ['menu', 'ice-cream', 'locations', 'reservations', 'contact']
     .map(id => document.getElementById(id))
     .filter(Boolean);
 

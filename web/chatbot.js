@@ -486,6 +486,12 @@ Your mission is to welcome guests with warm Lahori hospitality, answer any quest
 
   // Call Groq API
   async function callGroqAPI(userText) {
+    if (window.location.protocol === 'file:') {
+      return `**The live assistant needs the local web server.**
+
+From the project folder, run \`powershell -NoProfile -ExecutionPolicy Bypass -File .\\web\\server.ps1\` in PowerShell, then open [http://localhost:8085](http://localhost:8085) instead of opening this page as a file.`;
+    }
+
     // Add user query to conversation history
     conversationHistory.push({ role: 'user', content: userText });
     saveHistory();
@@ -529,6 +535,12 @@ Your mission is to welcome guests with warm Lahori hospitality, answer any quest
     } catch (err) {
       console.error('Butt Karahi Chatbot Error:', err);
 
+      if (err instanceof TypeError && err.message === 'Failed to fetch') {
+        return `**The local chatbot server could not be reached.**
+
+Run \`powershell -NoProfile -ExecutionPolicy Bypass -File .\\web\\server.ps1\` from the project folder and open [http://localhost:8085](http://localhost:8085). The page must be served by that local server for \`/api/chat\` to work.`;
+      }
+
       // Attempt fallback model if first model encountered 404/failure
       if (CONFIG.model !== 'openai/gpt-oss-120b') {
         try {
@@ -549,7 +561,9 @@ Your mission is to welcome guests with warm Lahori hospitality, answer any quest
               return reply;
             }
           }
-        } catch (e2) {}
+        } catch (e2) {
+          console.warn('Butt Karahi fallback model request failed:', e2);
+        }
       }
 
       return `**We couldn't connect to our live assistant right now** (${err.message}).
